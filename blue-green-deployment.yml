@@ -1,0 +1,54 @@
+# blue-green deployment
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: blue-green-service
+  namespace: deployments-ns
+spec:
+  selector:
+    app: deployments-ns
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-deployement
+  namespace: deployments-ns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: deployments-ns
+  template:
+    metadata:
+      name: blue-deployement
+      color: blue
+    spec:
+      containers:
+        - name: blue-container
+          image: blue:latest
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-deployment
+  namespace: deployments-ns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: deployments-ns
+  template:
+    metadata:
+      name: green-deployment
+      color: green
+    spec:
+      containers:
+        - name: green-container
+          image: green:latest
