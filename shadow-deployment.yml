@@ -1,0 +1,34 @@
+# shadow deployment strategy
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shadow-deployment
+  namespace: deployments-ns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: deployments-ns
+  template:
+    metadata:
+      name: shadow-deployment
+      labels:
+        app: deployments-ns
+    spec:
+      containers:
+        - name: shadow-container
+          image: shadow:latest
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shadow-service
+  namespace: deployments-ns
+spec:
+  selector:
+    app: ddeployments-ns
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000

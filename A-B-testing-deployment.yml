@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: A/B-tetsing-deployment
+  namespace: deployments-ns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: deployments-ns
+  template:
+    metadata:
+      name: A/B-testing-deployment
+      labels:
+        app: deployments-ns
+    spec:
+      containers:
+        - name: A/B-tetsing-deployment
+          image: A/B-testing:latest
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: A/B-testing-service
+  namespace: deployments-ns
+spec:
+  selector:
+    app: deploments-ns
+  ports:
+    - port: 80
+      targetPort: 8080
