@@ -1,0 +1,23 @@
+# recret deployment strategy
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recret-deployment
+  namespace: deployments-ns
+spec:
+  replicas: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: deployments-ns
+  template:
+    metadata:
+      name: recret-deployment
+      labels:
+        app: deployments-ns
+    spec:
+      containers:
+        - name: recreate-container
+          image: recreate-image:latest

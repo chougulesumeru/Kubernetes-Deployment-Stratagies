@@ -1,0 +1,23 @@
+apiVersion: app/v1
+kind: Deployment
+metadata:
+   name: rolling-update-deployment
+   namespace: deployments-ns
+spec:
+   replicas: 3
+   strategy:
+     type: RollingUpdate
+     rollingUpdate: 
+        maxSurge: 2        # ensure how many pods are created during deployment
+        maxUnavailable: 2  # ensure pods are termintaed in production deployment
+   selector:
+      matchLabels:
+         app: deployments-ns
+   template:
+      metadata:
+         name: rolling-update-deployment
+         namespace: deployments-ns
+      spec:
+         containers:
+             - name: rolling-update-container
+               image: rolling-update-container:latest
