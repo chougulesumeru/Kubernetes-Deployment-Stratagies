@@ -1,0 +1,34 @@
+# canary deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canary-deployment
+  namespace: deployments-ns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: deployments-ns
+  template:
+    metadata:
+      name: canary-deployment
+      labels:
+        app: deployments-ns
+    spec:
+      containers:
+        - name: canary-container
+          image: canary:latest
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: canary-service
+  namespace: deployments-ns
+spec:
+  selector:
+    app: deployments-ns
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
